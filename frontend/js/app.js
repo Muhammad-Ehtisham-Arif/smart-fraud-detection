@@ -1,12 +1,13 @@
-const socketAddress = `ws://${window.location.host}/ws`;
+const backendBaseUrl = "https://smart-fraud-detection-production.up.railway.app";
+const socketAddress = `wss://${new URL(backendBaseUrl).host}/ws`;
 
 async function getData(path) {
-  const response = await fetch(path);
+  const response = await fetch(`${backendBaseUrl}${path}`);
   return response.json();
 }
 
 async function sendPost(path) {
-  const response = await fetch(path, { method: "POST" });
+  const response = await fetch(`${backendBaseUrl}${path}`, { method: "POST" });
   return response.json();
 }
 
