@@ -17,7 +17,7 @@ app = FastAPI(title="Smart Fraud Detection System")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://smart-fraud-detection-frontend.vercel.app"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

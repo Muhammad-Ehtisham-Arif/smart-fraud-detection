@@ -51,11 +51,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and set your PostgreSQL password, then create the database:
+Copy `.env.example` to `.env` and replace `REPLACE_WITH_PASSWORD` with your PostgreSQL
+password. If the password contains URL-reserved characters (such as `@`, `:`, `/`, or `#`),
+percent-encode those characters in `DATABASE_URL`.
 
-```bash
-psql -U postgres -c "CREATE DATABASE fraud_detection;"
-```
+The connection uses the hosted `db83212` database configured in `DATABASE_URL`. If its tables
+do not exist yet, run the schema SQL in PostgreSQL before starting the backend. The backend
+also creates the tables automatically at startup.
 
 Train the models (the dataset is already in `ml/data/raw/`):
 
@@ -413,7 +415,7 @@ Set in `.env` (see `.env.example`):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DATABASE_URL` | `postgresql+psycopg2://postgres:postgres@localhost:5432/fraud_detection` | PostgreSQL connection |
+| `DATABASE_URL` | Set in `.env.example` | PostgreSQL connection; replace the password placeholder |
 | `DEFAULT_TPS` | `3` | Transactions per second |
 | `ACTIVE_MODEL_NAME` | `mlp_ann` | Which model scores live traffic (`logistic_regression`, `decision_tree`, `mlp_ann`) |
 
