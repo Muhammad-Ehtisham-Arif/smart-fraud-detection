@@ -13,6 +13,7 @@ from .models import Bot, Detection, Transaction
 from .websocket_manager import manager
 
 WARM_CACHE_LIMIT = 500
+SIMULATION_STARTED_AT = time.monotonic()
 
 SUSPICIOUS_PATTERN_RATE = 0.05
 INSUFFICIENT_BALANCE_RATE = 0.03
@@ -225,7 +226,9 @@ def create_transaction():
 
         ml_result = ml_service.predict(
             amount=amount,
-            time_value=time.time(),
+            time_value=ml_service.training_time_value(
+                time.monotonic() - SIMULATION_STARTED_AT
+            ),
             fraud_pattern=is_suspicious,
         )
 

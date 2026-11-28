@@ -105,8 +105,8 @@ suspicious" rules:
 | Rule | Condition | Outcome |
 |---|---|---|
 | **Balance validation** | `amount > balance` | `FAILED` — no funds move |
-| **Velocity** | More than 10 transactions from one account in 20s | Suspicious |
-| **High amount** | ≥ 6× the bot's own average, or ≥ $250,000 | Suspicious |
+| **Velocity** | More than 15 transactions from one account in 20s | Suspicious |
+| **High amount** | ≥ 15× the bot's own average, or ≥ $250,000 | Suspicious |
 | **Unusual location** | Destination country never seen before for that bot | Suspicious |
 
 Thresholds are deliberately conservative. In a real fraud system alerts must stay rare,
@@ -161,7 +161,8 @@ Simulated transactions have a real amount and timestamp but obviously have no PC
 `build_feature_row()` in `ml_service.py` constructs a valid model input by:
 
 1. Placing the real `Time` and `Amount` in their trained column positions and scaling them with
-   the **saved scalers from training**.
+   the **saved scalers from training**. `Time` is elapsed simulation time (wrapped to the
+   training dataset's 0–172,792-second range), not a Unix timestamp.
 2. Sampling `V1`–`V28` from the per-class mean/std measured on the **training set only**
    (saved to `v_feature_stats.joblib` during preprocessing).
 
@@ -263,8 +264,10 @@ be worthless.
 Roughly **5%** of transactions carry a deliberate fraud-like pattern and **3%** deliberately
 exceed the sender's balance. Anomalies take one of two shapes:
 
-- An **oversized payment** (8–20× the bot's average) → trips the high-amount rule.
-- A **rapid burst** (10–14 payments from one account) → trips the velocity rule.
+- An **oversized payment** (8–20× the bot's average) → the most extreme outliers (15× or more)
+  trip the high-amount rule; smaller anomalies can be identified by the model.
+- A **rapid burst** (10–14 payments from one account) → represents suspicious activity without
+  automatically tripping velocity; the rule is reserved for more than 15 transactions in 20s.
 
 This produces a realistic mix: roughly **85% completed, ~11% suspicious, ~3% failed**. Most
 traffic in a real payment network is perfectly legitimate, and the demo reflects that.

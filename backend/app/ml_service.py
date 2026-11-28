@@ -12,6 +12,12 @@ time_scaler = None
 amount_scaler = None
 pca_statistics = None
 
+MAX_TRAINING_TIME = 172_792
+
+
+def training_time_value(elapsed_seconds: float) -> float:
+    return elapsed_seconds % (MAX_TRAINING_TIME + 1)
+
 
 def load_artifacts():
     global model, feature_names, time_scaler, amount_scaler, pca_statistics
