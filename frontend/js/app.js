@@ -1,5 +1,8 @@
-const backendBaseUrl = "https://smart-fraud-detection-production.up.railway.app";
-const socketAddress = `wss://${new URL(backendBaseUrl).host}/ws`;
+const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const backendBaseUrl = isLocalHost
+  ? window.location.origin
+  : "https://smart-fraud-detection-production.up.railway.app";
+const socketAddress = `${backendBaseUrl.replace(/^http/, "ws")}/ws`;
 
 async function getData(path) {
   const response = await fetch(`${backendBaseUrl}${path}`);
